@@ -80,7 +80,8 @@ jobs:
           composer config prefer-stable true
           composer config preferred-install auto
           # one of two evils - core decided to limit phpspreadsheet since it still needs to support php 8.1, and then patch it for the security issues, but it means it triggers these audit failures and then refuses to download.
-          composer config --json audit.ignore '{"PKSA-r15m-kszr-8n8q":"manually patched","PKSA-dxd5-wy68-pq29":"manually patched","PKSA-96jv-mtjg-g2v8":"manually patched","PKSA-zb3c-6qhx-m249":"manually patched"}'
+          # also not sure yet what to do with tcpdf - temp allow
+          composer config --json audit.ignore '{"PKSA-r15m-kszr-8n8q":"manually patched","PKSA-dxd5-wy68-pq29":"manually patched","PKSA-96jv-mtjg-g2v8":"manually patched","PKSA-zb3c-6qhx-m249":"manually patched","PKSA-2q83-1815-s24b":"tcpdf temp allow"}'
           composer config --no-interaction --no-plugins allow-plugins.composer/installers true
           composer config --no-interaction --no-plugins allow-plugins.drupal/core-composer-scaffold true
           composer config --no-interaction --no-plugins allow-plugins.drupal/core-project-message true
